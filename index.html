@@ -378,6 +378,41 @@
       .thanks p{max-width:540px;margin-top:22px;font-size:18px;color:var(--body)}
       .thanks-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
 
+      /* ---------- Mobile layout fixes (phones & small tablets only) ----------
+         Desktop rendering above is intentionally untouched. On narrow screens
+         the hero becomes a stacked navy panel — headline band, the full slide
+         shown whole at its natural aspect, then a caption band with the
+         progress bars — and every grid collapses to one column with images
+         at natural proportions (no cover-cropping, no Ken Burns zoom). */
+      @media (max-width:768px){
+        /* Hero: stacked bands, slide contained whole */
+        .hero{height:calc(75vw + 244px);min-height:0}
+        .hero::before,.hero::after{display:none}
+        .hero img.ph{
+          top:104px;bottom:auto;height:75vw;
+          object-fit:contain;object-position:center;
+        }
+        .hero img.ph.on,.hero img.ph.on.alt{animation:none}
+        .hero-title{top:16px;left:18px;right:18px;font-size:25px;max-width:none}
+        .hero-cap{bottom:14px;left:18px;right:168px;max-width:none;padding-right:0}
+        .hero-cap .hc-tag{margin-bottom:8px}
+        .hero-cap .hc-name{font-size:17px}
+        .hero-cap .hc-desc{font-size:15px;line-height:1.5}
+        .hero-dots{bottom:16px;right:18px}
+        .hdot{width:22px}
+
+        /* About panel: image strip stacks, each artwork shown whole */
+        .strip{grid-template-columns:1fr;gap:40px}
+        .strip img{aspect-ratio:auto;width:100%;height:auto}
+
+        /* Services: one full-width column, artwork whole below its text */
+        .svc-row{grid-template-columns:1fr;gap:16px}
+        .svc-row img{width:100%;height:auto}
+
+        /* Work: gallery images stack full-width at natural proportions */
+        .tile .gallery{grid-template-columns:1fr}
+      }
+
       @media (prefers-reduced-motion: reduce){
         html{scroll-behavior:auto}
         *{transition:none !important;animation:none !important}
