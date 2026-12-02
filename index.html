@@ -403,20 +403,28 @@
          progress bars — and every grid collapses to one column with images
          at natural proportions (no cover-cropping, no Ken Burns zoom). */
       @media (max-width:768px){
-        /* Hero: stacked bands, slide contained whole */
-        .hero{height:calc(75vw + 244px);min-height:0}
+        /* Hero: stacked bands, slide contained whole.
+           The slide frame is full width at the portrait slides' natural
+           4:5 ratio (100vw wide × 125vw tall), so a portrait cover fills
+           the frame exactly — shown whole, no navy side margins. The
+           landscape Nova slide is contained whole at full width inside
+           the same frame. Total height = 104px headline band + 125vw
+           slide + 196px caption band, so the caption chip, name,
+           description and progress bars sit fully below the image
+           with a clear gap and never overlap it. */
+        .hero{height:calc(125vw + 300px);min-height:0}
         .hero::before,.hero::after{display:none}
         .hero img.ph{
-          top:104px;bottom:auto;height:75vw;
+          top:104px;bottom:auto;height:125vw;width:100%;
           object-fit:contain;object-position:center;
         }
         .hero img.ph.on,.hero img.ph.on.alt{animation:none}
         .hero-title{top:16px;left:18px;right:18px;font-size:25px;max-width:none}
-        .hero-cap{bottom:14px;left:18px;right:168px;max-width:none;padding-right:0}
+        .hero-cap{bottom:56px;left:18px;right:18px;max-width:none;padding-right:0}
         .hero-cap .hc-tag{margin-bottom:8px}
         .hero-cap .hc-name{font-size:17px}
         .hero-cap .hc-desc{font-size:15px;line-height:1.5}
-        .hero-dots{bottom:16px;right:18px}
+        .hero-dots{bottom:14px;right:18px}
         .hdot{width:22px}
 
         /* About panel: image strip stacks, each artwork shown whole */
