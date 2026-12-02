@@ -202,10 +202,7 @@
         .tile.s12{grid-column:span 12}
       }
       .tile[hidden]{display:none}
-      .tile .cover{width:100%;object-fit:cover;background:var(--navy-soft)}
-      .tile.s7 .cover,.tile.s12 .cover{aspect-ratio:3/2}
-      .tile.s5 .cover{aspect-ratio:4/3.4}
-      @media(min-width:900px){.tile.s12 .cover{aspect-ratio:21/9}}
+      .tile .cover{width:100%;height:auto;background:var(--navy-soft)}
       .tile .cap{margin-top:14px}
       .tile .cap h3{font-size:18px;font-weight:600;letter-spacing:-.01em}
       .tile .cap p{color:var(--muted);font-size:16px;margin-top:3px;max-width:560px}
@@ -216,7 +213,7 @@
       .chip.gold{background:#F6ECD4;color:#7A5E1C}
       .tile .gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
       .tile .gallery figure{margin:0}
-      .tile .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#EFEFEF}
+      .tile .gallery img{width:100%;height:auto;background:#EFEFEF}
       .tile .gallery figcaption{margin-top:7px;font-size:13.5px;color:var(--muted)}
       .work-empty{
         display:none;border:1px solid var(--line);padding:34px 28px;text-align:center;color:var(--muted);font-size:16.5px;
@@ -234,8 +231,7 @@
       .svc-row h3{font-size:clamp(21px,2.4vw,26px);font-weight:500}
       .svc-row p{color:var(--muted);margin-top:7px;max-width:600px}
       .svc-row .tlink{margin-top:6px}
-      .svc-row img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--navy)}
-      @media(min-width:860px){.svc-row img{aspect-ratio:4/3}}
+      .svc-row img{width:100%;height:auto;background:var(--navy)}
 
       /* ---------- Quote panel ---------- */
       .quote-panel{background:var(--navy);margin:clamp(72px,9vw,128px) 0 0;padding:clamp(56px,7vw,96px) var(--gutter);text-align:left}
