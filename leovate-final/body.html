@@ -1,0 +1,1938 @@
+<!-- Leovate homepage: cinematic scroll design. -->
+<div class="lv-port">
+<style>
+        .lv-port {
+        --navy: #0a1f3e;
+        --navy-deep: #06142a;
+        --navy-lift: #12305e;
+        --gold: #d2a850;
+        --teal: #189692;
+        --cream: #f7f1e3;
+        --cream-card: #fffdf7;
+        --ink-soft: #33415c;
+        --p: 0;    /* hero scroll progress 0 → 1, set by JS */
+        --wipe: 0; /* brands scene entry progress 0 → 1, set by JS */
+      }
+        .lv-port * { box-sizing: border-box; }
+        .lv-port {
+        scroll-behavior: smooth;
+        overflow-x: clip;
+      }
+        .lv-port {
+        margin: 0;
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        background: var(--navy);
+        color: var(--navy);
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+      }
+        .lv-port h1, .lv-port h2, .lv-port h3 {
+        font-family: "Playfair Display", Georgia, serif;
+        margin: 0;
+        font-weight: 600;
+        line-height: 1.06;
+      }
+        .lv-port p, .lv-port ul { margin: 0; }
+        .lv-port a { -webkit-tap-highlight-color: transparent; }
+        .lv-port a:focus-visible {
+        outline: 3px solid var(--teal);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+        .lv-port .wrap {
+        width: min(1120px, 100%);
+        margin-inline: auto;
+        padding-inline: 24px;
+      }
+
+      /* ================= SCENE 1 · HERO ================= */
+        .lv-port .hero {
+        position: relative;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        overflow: clip;
+        color: var(--cream);
+        background:
+          radial-gradient(130% 95% at 88% -10%, var(--navy-lift) 0%, var(--navy) 52%, var(--navy-deep) 100%);
+      }
+      /* Oversized outlined wordmark drifting behind the headline,
+         the two halves sliding in opposite directions as you scroll. */
+        .lv-port .ghost-letters {
+        position: absolute;
+        inset: auto -4vw 6svh auto;
+        z-index: 0;
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(150px, 44vw, 430px);
+        line-height: 0.82;
+        letter-spacing: 0.01em;
+        text-align: right;
+        pointer-events: none;
+        user-select: none;
+      }
+        .lv-port .ghost-letters span {
+        display: block;
+        color: transparent;
+        -webkit-text-stroke: 1.5px rgba(210, 168, 80, 0.34);
+      }
+        .lv-port .ghost-letters .gl-b {
+        -webkit-text-stroke-color: rgba(24, 150, 146, 0.4);
+        transform: translate3d(calc(var(--p) * 64px), calc(var(--p) * -26px), 0);
+      }
+        .lv-port .ghost-letters .gl-a {
+        transform: translate3d(calc(var(--p) * -64px), calc(var(--p) * 14px), 0);
+      }
+      /* A thin gold ring, turning slowly with the scroll. */
+        .lv-port .hero-ring {
+        position: absolute;
+        z-index: 0;
+        width: min(72vw, 380px);
+        aspect-ratio: 1;
+        right: -14vw;
+        top: 12svh;
+        border: 1.5px solid rgba(210, 168, 80, 0.4);
+        border-radius: 50%;
+        pointer-events: none;
+        transform: rotate(calc(var(--p) * 55deg)) scale(calc(1 + var(--p) * 0.35));
+        opacity: calc(1 - var(--p) * 0.55);
+      }
+        .lv-port .hero-ring::after {
+        content: "";
+        position: absolute;
+        top: -7px;
+        left: 50%;
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: var(--teal);
+      }
+        .lv-port .hero-top {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-top: 22px;
+      }
+        .lv-port .wordmark {
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        font-size: 15px;
+        color: var(--cream);
+      }
+        .lv-port .wordmark span { color: var(--gold); }
+        .lv-port .hero-inner {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-block: 44px 132px;
+        transform: translateY(calc(var(--p) * -30px));
+        opacity: calc(1 - var(--p) * 0.22);
+      }
+        .lv-port .eyebrow {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.24em;
+        color: var(--gold);
+        margin-bottom: 22px;
+      }
+        .lv-port .hero h1 {
+        font-size: clamp(46px, 12vw, 92px);
+        max-width: 11ch;
+        color: var(--cream);
+      }
+      /* Headline words ease apart and grow a touch as the scene moves on —
+         always readable, never overlapping. */
+        .lv-port .hero h1 .w {
+        display: inline-block;
+        transform:
+          translateY(calc(var(--p) * (var(--i) - 2) * 7px))
+          scale(calc(1 + var(--p) * 0.035));
+      }
+        .lv-port .hero h1 em { font-style: italic; color: var(--gold); }
+        .lv-port .subline {
+        margin-top: 24px;
+        font-size: clamp(16px, 4.4vw, 19px);
+        line-height: 1.55;
+        color: rgba(247, 241, 227, 0.88);
+        max-width: 34rem;
+      }
+        .lv-port .hero-actions {
+        margin-top: 36px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+        .lv-port .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 54px;
+        padding: 14px 28px;
+        border-radius: 999px;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      }
+        .lv-port .btn:active { transform: scale(0.98); }
+        .lv-port .btn-gold { background: var(--gold); color: var(--navy); }
+        .lv-port .btn-gold:hover { background: #dfba68; }
+        .lv-port .btn-outline {
+        color: var(--cream);
+        border: 1.5px solid rgba(247, 241, 227, 0.55);
+      }
+        .lv-port .btn-outline:hover { border-color: var(--cream); }
+        .lv-port .microcopy {
+        margin-top: 18px;
+        font-size: 14px;
+        color: rgba(247, 241, 227, 0.78);
+      }
+      /* The gold thread: drawn down the centre of the screen by scrolling,
+         leading the eye from scene to scene. */
+        .lv-port .thread {
+        position: absolute;
+        left: 50%;
+        z-index: 2;
+        width: 2px;
+        margin-left: -1px;
+        background: linear-gradient(var(--gold), rgba(210, 168, 80, 0.25));
+        transform-origin: top;
+        pointer-events: none;
+      }
+        .lv-port .thread::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -4px;
+        width: 9px;
+        height: 9px;
+        margin-left: -4.5px;
+        border-radius: 50%;
+        background: var(--gold);
+      }
+        .lv-port .hero-thread {
+        bottom: 0;
+        height: 118px;
+        transform: scaleY(calc(0.14 + var(--p) * 0.86));
+      }
+        .lv-port .scroll-hint {
+        position: absolute;
+        left: 24px;
+        bottom: max(28px, env(safe-area-inset-bottom, 0px));
+        z-index: 3;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: rgba(247, 241, 227, 0.72);
+        opacity: calc(1 - var(--p) * 2.4);
+      }
+
+      /* ================= shared scene furniture ================= */
+        .lv-port section { scroll-margin-top: 8px; }
+        .lv-port .section-eyebrow {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+        .lv-port .section-title { font-size: clamp(38px, 9vw, 60px); }
+        .lv-port .section-intro {
+        margin-top: 16px;
+        font-size: 17px;
+        line-height: 1.6;
+        max-width: 36rem;
+      }
+      /* Reveal-on-scroll: initial states exist only when JS motion is armed,
+         so no-JS and reduced-motion readers get everything at once. */
+        .lv-port.js-motion .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.85s ease,
+          transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+        .lv-port.js-motion .reveal.d1 { transition-delay: 0.12s; }
+        .lv-port.js-motion .reveal.d2 { transition-delay: 0.24s; }
+        .lv-port.js-motion .reveal.in { opacity: 1; transform: none; }
+
+      /* ================= SCENE 2 · REAL BRANDS ================= */
+        .lv-port .brands {
+        position: relative;
+        overflow: clip;
+        background: var(--cream);
+        color: var(--navy);
+        padding-block: clamp(120px, 22vw, 168px) clamp(84px, 15vw, 128px);
+      }
+      /* Diagonal navy wipe: the hero's colour shears away across the top
+         of the cream scene as it arrives, edged with a gold seam. */
+        .lv-port .wipe, .lv-port .wipe-seam {
+        position: absolute;
+        left: -6%;
+        width: 112%;
+        top: 0;
+        pointer-events: none;
+      }
+        .lv-port .wipe {
+        height: 150px;
+        z-index: 2;
+        background: var(--navy-deep);
+        clip-path: polygon(0 0, 100% 0, 100% 34%, 0 100%);
+        transform: translateY(calc(var(--wipe) * -104%));
+      }
+        .lv-port .wipe-seam {
+        height: 158px;
+        z-index: 1;
+        background: var(--gold);
+        clip-path: polygon(0 0, 100% 0, 100% 34%, 0 100%);
+        transform: translateY(calc(var(--wipe) * -104%));
+      }
+        .lv-port .brands-thread {
+        top: 0;
+        height: 96px;
+        z-index: 3;
+        transform: scaleY(var(--wipe));
+      }
+        .lv-port .brands .section-eyebrow { color: var(--navy); }
+        .lv-port .brands .section-eyebrow::before {
+        content: "";
+        display: inline-block;
+        width: 28px;
+        height: 3px;
+        background: var(--gold);
+        vertical-align: middle;
+        margin-right: 12px;
+        border-radius: 2px;
+      }
+        .lv-port .brands .section-intro { color: var(--ink-soft); }
+        .lv-port .brand-grid {
+        margin-top: 52px;
+        display: grid;
+        gap: 30px;
+      }
+        .lv-port .brand-card {
+        position: relative;
+        background: var(--cream-card);
+        border: 1px solid rgba(10, 31, 62, 0.12);
+        border-radius: 28px;
+        padding: 34px 26px 30px;
+        box-shadow: 0 24px 54px rgba(10, 31, 62, 0.1);
+        overflow: hidden;
+      }
+        .lv-port .brand-index {
+        position: absolute;
+        top: 6px;
+        right: 20px;
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 700;
+        font-size: 84px;
+        line-height: 1;
+        color: transparent;
+        -webkit-text-stroke: 1.5px rgba(10, 31, 62, 0.16);
+        pointer-events: none;
+      }
+        .lv-port .brand-card h3 { font-size: clamp(38px, 9vw, 48px); position: relative; }
+        .lv-port .brand-kind {
+        margin-top: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+      /* The palette as a fan of colour blades that opens on arrival. */
+        .lv-port .fan {
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        height: 138px;
+        margin-top: 30px;
+        padding-top: 14px;
+      }
+        .lv-port .fan i {
+        flex: none;
+        width: clamp(30px, 9.5vw, 46px);
+        height: 118px;
+        margin-inline: -5px;
+        border-radius: 12px 12px 5px 5px;
+        border: 1px solid rgba(10, 31, 62, 0.18);
+        background: var(--c);
+        transform-origin: 50% 118%;
+        transform: rotate(calc((var(--i) - var(--mid)) * 8deg));
+        box-shadow: 0 10px 22px rgba(10, 31, 62, 0.14);
+      }
+        .lv-port.js-motion .brand-card .fan i {
+        transform: rotate(0deg) translateY(16px);
+        transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+        transition-delay: calc(var(--i) * 70ms);
+      }
+        .lv-port.js-motion .brand-card.in .fan i {
+        transform: rotate(calc((var(--i) - var(--mid)) * 8deg));
+      }
+      /* Cards sweep in from opposite sides of the screen. */
+        .lv-port.js-motion .brand-card {
+        opacity: 0;
+        transition:
+          opacity 0.9s ease,
+          transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+        .lv-port.js-motion .brand-card.from-left { transform: translateX(-64px) rotate(-1.6deg); }
+        .lv-port.js-motion .brand-card.from-right { transform: translateX(64px) rotate(1.6deg); }
+        .lv-port.js-motion .brand-card.in { opacity: 1; transform: none; }
+        .lv-port .swatches {
+        margin-top: 30px;
+        padding: 24px 0 0;
+        border-top: 1px solid rgba(10, 31, 62, 0.12);
+        list-style: none;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px 18px;
+      }
+        .lv-port .swatches li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+        .lv-port .chip {
+        flex: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        border: 1px solid rgba(10, 31, 62, 0.16);
+      }
+        .lv-port .sw-name {
+        display: block;
+        font-size: 13.5px;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+        .lv-port .sw-hex {
+        display: block;
+        font-size: 12px;
+        color: var(--ink-soft);
+        letter-spacing: 0.04em;
+      }
+
+      /* ================= SCENE 3 · SERVICES DOORS ================= */
+        .lv-port .services {
+        position: relative;
+        overflow: clip;
+        color: var(--cream);
+        background:
+          linear-gradient(158deg, rgba(24, 150, 146, 0.34) 0%, rgba(24, 150, 146, 0) 42%),
+          radial-gradient(120% 85% at 88% 0%, var(--navy-lift) 0%, var(--navy) 55%, var(--navy-deep) 100%);
+        padding-block: clamp(84px, 15vw, 128px);
+      }
+        .lv-port .services-thread { top: 0; height: 72px; }
+        .lv-port.js-motion .services-thread {
+        transform: scaleY(0);
+        transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+        .lv-port.js-motion .services-thread.in { transform: scaleY(1); }
+        .lv-port .services .section-eyebrow { color: var(--gold); }
+        .lv-port .services .section-intro { color: rgba(247, 241, 227, 0.85); }
+        .lv-port .door-grid {
+        margin-top: 52px;
+        display: grid;
+        gap: 22px;
+      }
+      /* Each service sits behind a pair of doors that swing open
+         on scroll alone — no tap needed. Open is the static state;
+         closed exists only while JS motion is armed and waiting. */
+        .lv-port .door {
+        position: relative;
+        overflow: hidden;
+        border-radius: 24px;
+        border: 1px solid rgba(247, 241, 227, 0.22);
+        background: rgba(247, 241, 227, 0.05);
+        min-height: 232px;
+        display: flex;
+      }
+        .lv-port .door-room {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 34px clamp(52px, 15vw, 68px);
+      }
+        .lv-port .door-room h3 { font-size: clamp(36px, 8.5vw, 46px); color: var(--cream); }
+        .lv-port .door-room ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 18px;
+        display: grid;
+        gap: 10px;
+      }
+        .lv-port .door-room li {
+        font-size: 17px;
+        line-height: 1.45;
+        color: rgba(247, 241, 227, 0.92);
+        display: flex;
+        gap: 12px;
+        align-items: baseline;
+      }
+        .lv-port .door-room li::before {
+        content: "";
+        flex: none;
+        width: 18px;
+        height: 2px;
+        background: var(--gold);
+        transform: translateY(-4px);
+      }
+        .lv-port .door-panel {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 51%;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+        .lv-port .door-panel .panel-mark {
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 700;
+        font-size: 64px;
+        line-height: 1;
+        color: var(--navy);
+      }
+        .lv-port .door-panel.left {
+        left: 0;
+        border-radius: 24px 6px 6px 24px;
+        transform: translateX(-88%);
+      }
+        .lv-port .door-panel.right {
+        right: 0;
+        border-radius: 6px 24px 24px 6px;
+        transform: translateX(88%);
+      }
+        .lv-port .door-gold .door-panel { background: linear-gradient(160deg, #e2bc6a, var(--gold)); }
+        .lv-port .door-teal .door-panel { background: linear-gradient(160deg, #1fb3ae, var(--teal)); }
+        .lv-port .door-cream .door-panel { background: linear-gradient(160deg, #fff8e8, var(--cream)); }
+        .lv-port.js-motion .door .door-panel {
+        transition: transform 1.15s cubic-bezier(0.65, 0, 0.25, 1);
+      }
+        .lv-port.js-motion .door:not(.in) .door-panel.left { transform: translateX(0); }
+        .lv-port.js-motion .door:not(.in) .door-panel.right { transform: translateX(0); }
+        .lv-port.js-motion .door.d1 .door-panel { transition-delay: 0.18s; }
+        .lv-port.js-motion .door.d2 .door-panel { transition-delay: 0.36s; }
+      /* Room contents settle as the doors part. */
+        .lv-port.js-motion .door .door-room {
+        opacity: 0.25;
+        transform: scale(0.97);
+        transition: opacity 0.9s ease 0.25s, transform 0.9s ease 0.25s;
+      }
+        .lv-port.js-motion .door.in .door-room { opacity: 1; transform: none; }
+        .lv-port.js-motion .door.d1 .door-room { transition-delay: 0.43s; }
+        .lv-port.js-motion .door.d2 .door-room { transition-delay: 0.61s; }
+
+      /* ================= SCENE 3B · BEYOND THE BRIEF ================= */
+        .lv-port .concepts {
+        position: relative;
+        overflow: clip;
+        background: linear-gradient(180deg, var(--cream) 0%, #efe3cb 100%);
+        color: var(--navy);
+        padding-block: clamp(72px, 13vw, 110px) clamp(84px, 15vw, 128px);
+      }
+        .lv-port .concepts .section-eyebrow { color: var(--navy); }
+        .lv-port .concepts .section-eyebrow::before {
+        content: "";
+        display: inline-block;
+        width: 28px; height: 3px;
+        background: var(--teal);
+        vertical-align: middle;
+        margin-right: 12px;
+        border-radius: 2px;
+      }
+        .lv-port .concepts .section-intro { color: var(--ink-soft); }
+        .lv-port .concept-grid { margin-top: 52px; display: grid; gap: 34px; }
+        .lv-port .concept-card {
+        position: relative;
+        background: var(--cream-card);
+        border: 1px solid rgba(10, 31, 62, 0.12);
+        border-radius: 28px;
+        padding: 22px 22px 28px;
+        box-shadow: 0 24px 54px rgba(10, 31, 62, 0.1);
+        overflow: hidden;
+      }
+        .lv-port.js-motion .concept-card {
+        opacity: 0;
+        transition: opacity 0.9s ease, transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+        .lv-port.js-motion .concept-card.from-left { transform: translateX(-64px) rotate(-1.4deg); }
+        .lv-port.js-motion .concept-card.from-right { transform: translateX(64px) rotate(1.4deg); }
+        .lv-port.js-motion .concept-card.in { opacity: 1; transform: none; }
+      /* Gallery doors: two panels part over the cover as the card arrives.
+         Open is the static state; closed only while motion waits. */
+        .lv-port .concept-cover {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        aspect-ratio: 4 / 3;
+        background: var(--navy);
+      }
+        .lv-port .concept-cover img {
+        width: 100%; height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+        .lv-port .gallery-door {
+        position: absolute;
+        top: 0; bottom: 0;
+        width: 51%;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(44px, 12vw, 64px);
+        color: var(--cream);
+      }
+        .lv-port .gallery-door.left {
+        left: 0;
+        background: linear-gradient(160deg, var(--navy-lift), var(--navy));
+        border-radius: 20px 6px 6px 20px;
+        transform: translateX(-92%);
+      }
+        .lv-port .gallery-door.right {
+        right: 0;
+        background: linear-gradient(200deg, var(--navy), var(--navy-deep));
+        border-radius: 6px 20px 20px 6px;
+        transform: translateX(92%);
+      }
+        .lv-port .gallery-door .gd-mark { color: var(--gold); }
+        .lv-port.js-motion .concept-card .gallery-door {
+        transition: transform 1.15s cubic-bezier(0.65, 0, 0.25, 1) 0.25s;
+      }
+        .lv-port.js-motion .concept-card:not(.in) .gallery-door { transform: translateX(0); }
+        .lv-port .concept-head {
+        margin-top: 24px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+        .lv-port .concept-head h3 { font-size: clamp(32px, 8vw, 42px); }
+        .lv-port .concept-chip {
+        flex: none;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--navy);
+        background: rgba(24, 150, 146, 0.16);
+        border: 1px solid rgba(24, 150, 146, 0.45);
+        border-radius: 999px;
+        padding: 6px 12px;
+      }
+        .lv-port .concept-line {
+        margin-top: 10px;
+        font-size: 16px;
+        line-height: 1.55;
+        color: var(--ink-soft);
+      }
+      /* Tonal palette panel under each cover. */
+        .lv-port .tone-strip {
+        margin-top: 20px;
+        display: flex;
+        height: 14px;
+        border-radius: 999px;
+        overflow: hidden;
+        border: 1px solid rgba(10, 31, 62, 0.14);
+      }
+        .lv-port .tone-strip i { flex: 1; background: var(--c); }
+        .lv-port .concept-gallery {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+        .lv-port .concept-gallery figure {
+        margin: 0;
+        border-radius: 14px;
+        overflow: hidden;
+        aspect-ratio: 4 / 5;
+        background: var(--navy);
+      }
+        .lv-port .concept-gallery img {
+        width: 100%; height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+        .lv-port.js-motion .concept-card .concept-gallery figure {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 0.8s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+        .lv-port.js-motion .concept-card.in .concept-gallery figure { opacity: 1; transform: none; }
+        .lv-port.js-motion .concept-card.in .concept-gallery figure:nth-child(1) { transition-delay: 0.35s; }
+        .lv-port.js-motion .concept-card.in .concept-gallery figure:nth-child(2) { transition-delay: 0.5s; }
+        .lv-port.js-motion .concept-card.in .concept-gallery figure:nth-child(3) { transition-delay: 0.65s; }
+
+      /* ================= SCENE 5 · BRAND HEALTH ================= */
+        .lv-port .health {
+        position: relative;
+        overflow: clip;
+        color: var(--cream);
+        background:
+          radial-gradient(115% 80% at 12% 0%, rgba(210, 168, 80, 0.28) 0%, rgba(210, 168, 80, 0) 46%),
+          linear-gradient(165deg, #0f7a76 0%, var(--teal) 42%, #0b5f5c 100%);
+        padding-block: clamp(84px, 15vw, 128px);
+      }
+        .lv-port .health .section-eyebrow { color: var(--cream); }
+        .lv-port .health .section-intro { color: rgba(247, 241, 227, 0.92); }
+      /* The gold thread becomes a progress path across the six questions. */
+        .lv-port .health-path {
+        margin-top: 44px;
+        position: relative;
+        height: 26px;
+      }
+        .lv-port .health-path::before {
+        content: "";
+        position: absolute;
+        left: 0; right: 0; top: 12px;
+        height: 3px;
+        border-radius: 2px;
+        background: rgba(247, 241, 227, 0.35);
+      }
+        .lv-port .health-fill {
+        position: absolute;
+        left: 0; top: 12px;
+        height: 3px;
+        width: 0%;
+        border-radius: 2px;
+        background: var(--gold);
+        transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+        .lv-port .health-nodes {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+      }
+        .lv-port .health-nodes i {
+        width: 26px; height: 26px;
+        border-radius: 50%;
+        border: 3px solid rgba(247, 241, 227, 0.55);
+        background: #0d6e6a;
+        transition: background 0.4s ease, border-color 0.4s ease, transform 0.4s ease;
+      }
+        .lv-port .health-nodes i.done {
+        background: var(--gold);
+        border-color: var(--gold);
+        transform: scale(1.12);
+      }
+        .lv-port .health-grid { margin-top: 36px; display: grid; gap: 18px; }
+        .lv-port .health-q {
+        border: 1px solid rgba(247, 241, 227, 0.35);
+        border-radius: 22px;
+        background: rgba(6, 20, 42, 0.22);
+        padding: 24px 22px 22px;
+        margin: 0;
+        min-width: 0;
+      }
+        .lv-port .health-q legend {
+        float: left;
+        width: 100%;
+        padding: 0;
+        font-size: 17.5px;
+        font-weight: 600;
+        line-height: 1.45;
+        color: var(--cream);
+      }
+        .lv-port .health-q .q-pillar {
+        display: block;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 8px;
+      }
+        .lv-port .health-opts {
+        clear: both;
+        padding-top: 18px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+        .lv-port .health-opts label {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 12px 20px;
+        border-radius: 999px;
+        border: 1.5px solid rgba(247, 241, 227, 0.65);
+        font-size: 15.5px;
+        font-weight: 600;
+        color: var(--cream);
+        cursor: pointer;
+        transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      }
+        .lv-port .health-opts input {
+        flex: none;
+        width: 19px;
+        height: 19px;
+        margin: 0 9px 0 0;
+        accent-color: var(--gold);
+        cursor: pointer;
+      }
+        .lv-port .health-opts label:has(input:checked) input { accent-color: var(--navy); }
+        .lv-port .health-opts label:has(input:checked) {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: var(--navy);
+      }
+        .lv-port .health-opts label:has(input:focus-visible) {
+        outline: 3px solid var(--cream);
+        outline-offset: 3px;
+      }
+        .lv-port .health-result {
+        margin-top: 30px;
+        border-radius: 24px;
+        background: var(--cream);
+        color: var(--navy);
+        padding: 30px 26px;
+        box-shadow: 0 24px 54px rgba(3, 10, 24, 0.3);
+      }
+        .lv-port .health-score {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+        .lv-port .health-score .score-num {
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(56px, 15vw, 76px);
+        line-height: 1;
+        color: var(--navy);
+      }
+        .lv-port .health-score .score-of {
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+        .lv-port .health-verdict { margin-top: 14px; font-size: 17px; line-height: 1.6; color: var(--ink-soft); }
+        .lv-port .health-verdict strong { color: var(--navy); }
+        .lv-port .health-note { margin-top: 16px; font-size: 13.5px; line-height: 1.55; color: var(--ink-soft); }
+        .lv-port .health-actions {
+        margin-top: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+        .lv-port .btn-navy { background: var(--navy); color: var(--cream); }
+        .lv-port .btn-navy:hover { background: var(--navy-lift); }
+        .lv-port .btn-restart {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 52px;
+        padding: 13px 24px;
+        border-radius: 999px;
+        border: 1.5px solid rgba(10, 31, 62, 0.4);
+        background: transparent;
+        color: var(--navy);
+        font: inherit;
+        font-size: 15.5px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+        .lv-port .btn-restart:focus-visible {
+        outline: 3px solid var(--teal);
+        outline-offset: 3px;
+      }
+
+      /* ================= SCENE 6 · PROCESS ================= */
+        .lv-port .process {
+        position: relative;
+        overflow: clip;
+        background: var(--cream);
+        color: var(--navy);
+        padding-block: clamp(84px, 15vw, 128px);
+      }
+        .lv-port .process .section-eyebrow { color: var(--navy); }
+        .lv-port .process .section-eyebrow::before {
+        content: "";
+        display: inline-block;
+        width: 28px; height: 3px;
+        background: var(--gold);
+        vertical-align: middle;
+        margin-right: 12px;
+        border-radius: 2px;
+      }
+        .lv-port .process .section-intro { color: var(--ink-soft); }
+        .lv-port .steps {
+        margin-top: 56px;
+        position: relative;
+        display: grid;
+        gap: 44px;
+        padding-left: 58px;
+      }
+      /* The thread runs down the steps, scene by scene. */
+        .lv-port .steps::before {
+        content: "";
+        position: absolute;
+        left: 17px; top: 10px; bottom: 10px;
+        width: 2px;
+        background: linear-gradient(var(--gold), var(--teal));
+        opacity: 0.65;
+      }
+        .lv-port .step { position: relative; }
+        .lv-port .step-node {
+        position: absolute;
+        left: -58px; top: 2px;
+        width: 36px; height: 36px;
+        border-radius: 50%;
+        background: var(--navy);
+        color: var(--gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 700;
+        font-size: 17px;
+        box-shadow: 0 0 0 6px var(--cream);
+      }
+        .lv-port .step h3 { font-size: clamp(34px, 8vw, 44px); }
+        .lv-port .step p {
+        margin-top: 10px;
+        font-size: 17px;
+        line-height: 1.6;
+        color: var(--ink-soft);
+        max-width: 34rem;
+      }
+        .lv-port.js-motion .step {
+        opacity: 0;
+        transform: translateX(44px);
+        transition: opacity 0.85s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+        .lv-port.js-motion .step.in { opacity: 1; transform: none; }
+        .lv-port .process-cost {
+        margin-top: 52px;
+        border-radius: 22px;
+        border: 1px solid rgba(10, 31, 62, 0.14);
+        background: var(--cream-card);
+        padding: 26px;
+        font-size: 16.5px;
+        line-height: 1.65;
+        color: var(--ink-soft);
+        box-shadow: 0 18px 40px rgba(10, 31, 62, 0.08);
+      }
+        .lv-port .process-cost strong { color: var(--navy); }
+
+      /* ================= SCENE 7 · FOUNDER ================= */
+        .lv-port .founder {
+        position: relative;
+        overflow: clip;
+        color: var(--cream);
+        background:
+          radial-gradient(110% 85% at 88% 0%, var(--navy-lift) 0%, var(--navy) 55%, var(--navy-deep) 100%);
+        padding-block: clamp(84px, 15vw, 128px);
+      }
+        .lv-port .founder .section-eyebrow { color: var(--gold); }
+        .lv-port .founder-grid { display: grid; gap: 48px; align-items: center; }
+      /* Layered monogram panel — preview stand-in for the founder photo. */
+        .lv-port .founder-panel { position: relative; max-width: 420px; }
+        .lv-port .founder-layer {
+        position: absolute;
+        inset: 0;
+        border-radius: 28px;
+      }
+        .lv-port .founder-layer.teal {
+        background: var(--teal);
+        transform: rotate(-4deg) translate(-12px, 10px);
+        opacity: 0.85;
+      }
+        .lv-port .founder-layer.gold {
+        background: var(--gold);
+        transform: rotate(3deg) translate(12px, 6px);
+        opacity: 0.9;
+      }
+        .lv-port .founder-card {
+        position: relative;
+        border-radius: 28px;
+        background: linear-gradient(165deg, var(--navy-lift), var(--navy-deep));
+        border: 1px solid rgba(247, 241, 227, 0.25);
+        aspect-ratio: 4 / 5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        overflow: hidden;
+      }
+        .lv-port .founder-card::after {
+        content: "";
+        position: absolute;
+        width: 78%;
+        aspect-ratio: 1;
+        border: 1.5px solid rgba(210, 168, 80, 0.45);
+        border-radius: 50%;
+      }
+        .lv-port.js-motion .founder-panel .founder-layer, .lv-port.js-motion .founder-panel .founder-card {
+        transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+      }
+        .lv-port.js-motion .founder-panel:not(.in) .founder-layer.teal { transform: rotate(0) translate(0, 0); opacity: 0; }
+        .lv-port.js-motion .founder-panel:not(.in) .founder-layer.gold { transform: rotate(0) translate(0, 0); opacity: 0; }
+        .lv-port.js-motion .founder-panel:not(.in) .founder-card { transform: translateY(36px); opacity: 0; }
+        .lv-port .founder-copy h2 { font-size: clamp(40px, 10vw, 60px); }
+        .lv-port .founder-role {
+        margin-top: 14px;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold);
+        line-height: 1.6;
+      }
+        .lv-port .founder-bio {
+        margin-top: 22px;
+        font-size: 18px;
+        line-height: 1.7;
+        color: rgba(247, 241, 227, 0.92);
+        max-width: 36rem;
+      }
+        .lv-port .founder-link {
+        margin-top: 30px;
+        display: inline-flex;
+        align-items: center;
+        min-height: 52px;
+        padding: 13px 26px;
+        border-radius: 999px;
+        border: 1.5px solid rgba(247, 241, 227, 0.55);
+        color: var(--cream);
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+        .lv-port .founder-link:hover { border-color: var(--cream); }
+
+      /* ================= SCENE 8 · FAQ ================= */
+        .lv-port .faq {
+        position: relative;
+        overflow: clip;
+        background: var(--cream);
+        color: var(--navy);
+        padding-block: clamp(84px, 15vw, 128px);
+      }
+        .lv-port .faq .section-eyebrow { color: var(--navy); }
+        .lv-port .faq .section-eyebrow::before {
+        content: "";
+        display: inline-block;
+        width: 28px; height: 3px;
+        background: var(--teal);
+        vertical-align: middle;
+        margin-right: 12px;
+        border-radius: 2px;
+      }
+        .lv-port .faq .section-intro { color: var(--ink-soft); }
+        .lv-port .faq-list { margin-top: 48px; display: grid; gap: 16px; }
+      /* Each question opens like a small service door. */
+        .lv-port .faq-item {
+        border: 1px solid rgba(10, 31, 62, 0.14);
+        border-radius: 22px;
+        background: var(--cream-card);
+        overflow: hidden;
+        box-shadow: 0 14px 34px rgba(10, 31, 62, 0.06);
+      }
+        .lv-port .faq-item summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        min-height: 64px;
+        padding: 20px 24px;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.4;
+        color: var(--navy);
+      }
+        .lv-port .faq-item summary::-webkit-details-marker { display: none; }
+        .lv-port .faq-item summary:focus-visible {
+        outline: 3px solid var(--teal);
+        outline-offset: -3px;
+        border-radius: 22px;
+      }
+        .lv-port .faq-door-mark {
+        flex: none;
+        width: 38px; height: 38px;
+        border-radius: 50%;
+        background: var(--gold);
+        color: var(--navy);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1;
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+        .lv-port .faq-item[open] .faq-door-mark { transform: rotate(45deg); }
+        .lv-port .faq-answer {
+        padding: 0 24px 26px;
+        font-size: 16.5px;
+        line-height: 1.65;
+        color: var(--ink-soft);
+        max-width: 44rem;
+      }
+        .lv-port .faq-answer p + p { margin-top: 12px; }
+
+      /* ================= SCENE 9 · CONTACT CLOSE ================= */
+        .lv-port .close {
+        position: relative;
+        overflow: clip;
+        color: var(--cream);
+        text-align: center;
+        background:
+          radial-gradient(110% 80% at 50% 0%, var(--navy-lift) 0%, var(--navy) 55%, var(--navy-deep) 100%);
+        padding-block: clamp(72px, 13vw, 110px) 0;
+      }
+      /* The thread finishes its journey by looping into an abstract L. */
+        .lv-port .l-mark {
+        width: min(210px, 52vw);
+        margin-inline: auto;
+        display: block;
+      }
+        .lv-port .l-mark path {
+        fill: none;
+        stroke: var(--gold);
+        stroke-width: 5;
+        stroke-linecap: round;
+      }
+        .lv-port .l-mark .l-dot { fill: var(--teal); }
+        .lv-port.js-motion .l-mark path {
+        stroke-dasharray: 100;
+        stroke-dashoffset: 100;
+        transition: stroke-dashoffset 1.9s cubic-bezier(0.5, 0, 0.2, 1);
+      }
+        .lv-port.js-motion .l-mark.in path { stroke-dashoffset: 0; }
+        .lv-port .close .section-eyebrow { color: var(--gold); margin-top: 34px; }
+        .lv-port .close .section-title { max-width: 14ch; margin-inline: auto; }
+        .lv-port .close .section-intro {
+        margin-inline: auto;
+        color: rgba(247, 241, 227, 0.85);
+      }
+        .lv-port .close-actions { margin-top: 36px; }
+        .lv-port .close .btn-gold { min-width: min(320px, 100%); font-size: 17px; font-weight: 700; }
+        .lv-port .lv-footer {
+        margin-top: clamp(72px, 13vw, 110px);
+        border-top: 1px solid rgba(247, 241, 227, 0.16);
+        text-align: left;
+        padding-block: 40px calc(44px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+        .lv-port .footer-brand {
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        font-size: 14px;
+        color: var(--cream);
+      }
+        .lv-port .footer-brand span { color: var(--gold); }
+        .lv-port .lv-footer p { margin-top: 12px; font-size: 15px; line-height: 1.6; color: rgba(247, 241, 227, 0.82); }
+        .lv-port .lv-footer .signoff {
+        font-family: "Playfair Display", Georgia, serif;
+        font-style: italic;
+        font-size: 18px;
+        color: var(--gold);
+      }
+        .lv-port .contact-grid {
+        margin-top: 48px;
+        display: grid;
+        gap: 16px;
+        text-align: left;
+      }
+        .lv-port .contact-card {
+        border: 1px solid rgba(247, 241, 227, 0.22);
+        border-radius: 22px;
+        background: rgba(247, 241, 227, 0.05);
+        padding: 26px;
+      }
+        .lv-port .contact-card .contact-label {
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+        .lv-port .contact-card .contact-value {
+        margin-top: 10px;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.5;
+        color: var(--cream);
+        overflow-wrap: anywhere;
+      }
+        .lv-port .contact-card .contact-sub {
+        margin-top: 8px;
+        font-size: 15px;
+        line-height: 1.55;
+        color: rgba(247, 241, 227, 0.8);
+      }
+        .lv-port .contact-card .btn { margin-top: 18px; min-height: 52px; }
+        .lv-port .footer-links {
+        margin-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 26px;
+      }
+        .lv-port .footer-links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        color: rgba(247, 241, 227, 0.85);
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+        .lv-port .footer-links a:hover { color: var(--cream); text-decoration: underline; }
+
+      /* ---------- sticky CTA: after the hero, gone at the close ---------- */
+        .lv-port .sticky-cta {
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        z-index: 50;
+        padding: 12px 20px calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display: none;
+        justify-content: center;
+        pointer-events: none;
+      }
+        .lv-port .sticky-cta.show {
+        display: flex;
+        animation: lv-port-sticky-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      @keyframes lv-port-sticky-rise {
+        from { transform: translateY(140%); opacity: 0; }
+        to { transform: none; opacity: 1; }
+      }
+        .lv-port .sticky-cta a {
+        pointer-events: auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: min(520px, 100%);
+        min-height: 56px;
+        padding: 14px 28px;
+        border-radius: 999px;
+        background: var(--gold);
+        color: var(--navy);
+        font-size: 16.5px;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 14px 34px rgba(3, 10, 24, 0.45);
+      }
+        .lv-port .sticky-cta a:active { transform: scale(0.98); }
+
+      /* ---------- wider screens ---------- */
+      @media (min-width: 860px) {
+        .lv-port .hero-inner { padding-block: 64px 150px; }
+        .lv-port .ghost-letters { font-size: clamp(300px, 34vw, 470px); bottom: 2svh; }
+        .lv-port .hero-ring { width: 460px; right: 4vw; top: 16svh; }
+        .lv-port .scroll-hint { left: max(24px, calc((100% - 1120px) / 2 + 24px)); }
+        .lv-port .brand-grid { grid-template-columns: 1fr 1fr; gap: 34px; }
+        .lv-port .door-grid { grid-template-columns: repeat(3, 1fr); }
+        .lv-port .door { min-height: 340px; }
+        .lv-port .door-room { padding: 40px 54px; }
+        .lv-port .door-room h3 { font-size: 42px; }
+        .lv-port .concept-grid { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+        .lv-port .health-grid { grid-template-columns: 1fr 1fr; }
+        .lv-port .steps { grid-template-columns: repeat(3, 1fr); gap: 36px; padding-left: 0; padding-top: 58px; }
+        .lv-port .steps::before { left: 10px; right: 10px; top: 17px; bottom: auto; width: auto; height: 2px;
+          background: linear-gradient(90deg, var(--gold), var(--teal)); }
+        .lv-port .step-node { left: 0; top: -58px; }
+        .lv-port .founder-grid { grid-template-columns: 0.85fr 1.15fr; gap: 64px; }
+        .lv-port .contact-grid { grid-template-columns: repeat(3, 1fr); }
+      }
+
+      /* ---------- reduced motion: complete static presentation ---------- */
+      @media (prefers-reduced-motion: reduce) {
+        .lv-port { scroll-behavior: auto; }
+        .lv-port *, .lv-port *::before, .lv-port *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        .lv-port .hero-inner, .lv-port .ghost-letters span, .lv-port .hero-ring, .lv-port .scroll-hint, .lv-port .hero h1 .w, .lv-port .wipe, .lv-port .wipe-seam {
+          transform: none !important;
+          opacity: 1 !important;
+        }
+        .lv-port .wipe, .lv-port .wipe-seam { display: none; }
+        .lv-port .thread { transform: none !important; }
+        .lv-port.js-motion .reveal, .lv-port.js-motion .brand-card, .lv-port.js-motion .door .door-room { opacity: 1; transform: none; }
+        .lv-port.js-motion .brand-card .fan i {
+          transform: rotate(calc((var(--i) - var(--mid)) * 8deg));
+        }
+        .lv-port.js-motion .door:not(.in) .door-panel.left { transform: translateX(-88%); }
+        .lv-port.js-motion .door:not(.in) .door-panel.right { transform: translateX(88%); }
+        .lv-port.js-motion .l-mark path { stroke-dashoffset: 0; }
+        .lv-port.js-motion .concept-card, .lv-port.js-motion .concept-card .concept-gallery figure, .lv-port.js-motion .step { opacity: 1; transform: none; }
+        .lv-port.js-motion .concept-card:not(.in) .gallery-door.left { transform: translateX(-92%); }
+        .lv-port.js-motion .concept-card:not(.in) .gallery-door.right { transform: translateX(92%); }
+        .lv-port.js-motion .founder-panel:not(.in) .founder-layer.teal {
+          transform: rotate(-4deg) translate(-12px, 10px); opacity: 0.85;
+        }
+        .lv-port.js-motion .founder-panel:not(.in) .founder-layer.gold {
+          transform: rotate(3deg) translate(12px, 6px); opacity: 0.9;
+        }
+        .lv-port.js-motion .founder-panel:not(.in) .founder-card { transform: none; opacity: 1; }
+      }
+        .lv-port .door-room li a { color:inherit; text-decoration:none; }
+        .lv-port .door-room li a:hover { text-decoration:underline; }
+        .lv-port .founder-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+
+.lv-port :focus-visible{outline:3px solid var(--gold);outline-offset:3px}.lv-port a,.lv-port button,.lv-port summary{min-height:44px}</style>
+<!-- ============ SCENE 1 · HERO ============ -->
+    <header class="hero" id="top">
+      <div class="ghost-letters" aria-hidden="true">
+        <span class="gl-a">LEO</span>
+        <span class="gl-b">VATE</span>
+      </div>
+      <div class="hero-ring" aria-hidden="true"></div>
+
+      <div class="wrap hero-top">
+        <div class="wordmark">LEOVATE<span>.</span></div>
+        
+      </div>
+
+      <div class="wrap hero-inner">
+        <p class="eyebrow">FOR SMALL AND GROWING BUSINESSES</p>
+        <h1 aria-label="Build a Brand That Commands Attention.">
+          <span aria-hidden="true"><span class="w" style="--i:0">Build</span>
+          <span class="w" style="--i:1">a</span>
+          <span class="w" style="--i:2">Brand</span>
+          <span class="w" style="--i:3">That</span>
+          <em class="w" style="--i:4">Commands</em>
+          <span class="w" style="--i:5">Attention.</span></span>
+        </h1>
+        <p class="subline">
+          Branding, social media design, websites and sales funnels that help
+          small businesses show up clearly.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="https://www.leovatecreative.com/enquiry">Start a Project</a>
+          <a class="btn btn-outline" href="#work">See our work</a>
+        </div>
+        <p class="microcopy">Tell us what you need. No obligation.</p>
+        <p class="microcopy"><a href="#work" style="color:inherit;text-decoration:underline;text-underline-offset:4px">See real work for Artzverse and Artz For Change.</a></p>
+      </div>
+
+      <p class="scroll-hint" aria-hidden="true">Scroll</p>
+      <div class="thread hero-thread" aria-hidden="true"></div>
+    </header>
+
+    <main>
+      <!-- ============ SCENE 2 · REAL BRANDS ============ -->
+      <section class="brands" id="work" aria-labelledby="work-title">
+        <div class="wipe-seam" aria-hidden="true"></div>
+        <div class="wipe" aria-hidden="true"></div>
+        <div class="thread brands-thread" aria-hidden="true"></div>
+        <div class="wrap">
+          <p class="section-eyebrow reveal">Real brands</p>
+          <h2 class="section-title reveal" id="work-title">Real work, in full colour.</h2>
+          <p class="section-intro reveal d1">
+            Genuine client work, shown with permission — with the exact colour
+            palettes each brand was built on.
+          </p>
+
+          <div class="brand-grid">
+            <article class="brand-card from-left">
+              <span class="brand-index" aria-hidden="true">01</span>
+              <h3>Artzverse</h3>
+              <p class="brand-kind">Brand colour palette</p>
+              <div class="fan" style="--mid:3" aria-hidden="true">
+                <i style="--i:0;--c:#FF3073"></i>
+                <i style="--i:1;--c:#FF7A16"></i>
+                <i style="--i:2;--c:#FF1E89"></i>
+                <i style="--i:3;--c:#1E293B"></i>
+                <i style="--i:4;--c:#475569"></i>
+                <i style="--i:5;--c:#FFF4E3"></i>
+                <i style="--i:6;--c:#FFEFF4"></i>
+              </div>
+              <ul class="swatches">
+                <li><span class="chip" style="background:#FF3073"></span><span><span class="sw-name">Spark Pink</span><span class="sw-hex">#FF3073</span></span></li>
+                <li><span class="chip" style="background:#FF7A16"></span><span><span class="sw-name">Sunrise Orange</span><span class="sw-hex">#FF7A16</span></span></li>
+                <li><span class="chip" style="background:#FF1E89"></span><span><span class="sw-name">Hot Magenta</span><span class="sw-hex">#FF1E89</span></span></li>
+                <li><span class="chip" style="background:#1E293B"></span><span><span class="sw-name">Midnight Slate</span><span class="sw-hex">#1E293B</span></span></li>
+                <li><span class="chip" style="background:#475569"></span><span><span class="sw-name">Slate</span><span class="sw-hex">#475569</span></span></li>
+                <li><span class="chip" style="background:#FFF4E3"></span><span><span class="sw-name">Warm Cream</span><span class="sw-hex">#FFF4E3</span></span></li>
+                <li><span class="chip" style="background:#FFEFF4"></span><span><span class="sw-name">Blush</span><span class="sw-hex">#FFEFF4</span></span></li>
+              </ul>
+            </article>
+
+            <article class="brand-card from-right">
+              <span class="brand-index" aria-hidden="true">02</span>
+              <h3>Artz For Change</h3>
+              <p class="brand-kind">&lsquo;Artisan Earth&rsquo; colour palette</p>
+              <div class="fan" style="--mid:2.5" aria-hidden="true">
+                <i style="--i:0;--c:#263A5E"></i>
+                <i style="--i:1;--c:#B04A2A"></i>
+                <i style="--i:2;--c:#4F5E2B"></i>
+                <i style="--i:3;--c:#E7A23A"></i>
+                <i style="--i:4;--c:#F7F0E3"></i>
+                <i style="--i:5;--c:#2B2724"></i>
+              </div>
+              <ul class="swatches">
+                <li><span class="chip" style="background:#263A5E"></span><span><span class="sw-name">Indigo</span><span class="sw-hex">#263A5E</span></span></li>
+                <li><span class="chip" style="background:#B04A2A"></span><span><span class="sw-name">Clay</span><span class="sw-hex">#B04A2A</span></span></li>
+                <li><span class="chip" style="background:#4F5E2B"></span><span><span class="sw-name">Olive</span><span class="sw-hex">#4F5E2B</span></span></li>
+                <li><span class="chip" style="background:#E7A23A"></span><span><span class="sw-name">Saffron</span><span class="sw-hex">#E7A23A</span></span></li>
+                <li><span class="chip" style="background:#F7F0E3"></span><span><span class="sw-name">Linen</span><span class="sw-hex">#F7F0E3</span></span></li>
+                <li><span class="chip" style="background:#2B2724"></span><span><span class="sw-name">Charcoal</span><span class="sw-hex">#2B2724</span></span></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SCENE 3B · BEYOND THE BRIEF ============ -->
+      <section class="concepts" id="concepts" aria-labelledby="concepts-title">
+        <div class="wrap">
+          <p class="section-eyebrow reveal">Beyond the Brief</p>
+          <h2 class="section-title reveal" id="concepts-title">Concept work, clearly labelled.</h2>
+          <p class="section-intro reveal d1">
+            Fictional brands we designed to show range — concept work, not
+            client work, and we would rather say so plainly.
+          </p>
+
+          <div class="concept-grid">
+            <article class="concept-card from-left">
+              <div class="concept-cover">
+                <img src="https://lh3.googleusercontent.com/d/1JON7jJnn7DD9KmL3BCQ37zBgRL7CS8P7=w1200" alt="Luxe Beauty concept — blush pink skincare packaging with gold detailing" loading="lazy" />
+                <div class="gallery-door left" aria-hidden="true"><span class="gd-mark">L</span></div>
+                <div class="gallery-door right" aria-hidden="true"><span>uxe</span></div>
+              </div>
+              <div class="concept-head">
+                <h3>Luxe Beauty</h3>
+                <span class="concept-chip">Concept work</span>
+              </div>
+              <div class="tone-strip" aria-hidden="true">
+                <i style="--c:#e8b4b8"></i><i style="--c:#f3d9d7"></i><i style="--c:#c9a24b"></i><i style="--c:#f7f1e3"></i><i style="--c:#8a5a5b"></i>
+              </div>
+              <div class="concept-gallery">
+                <figure><img src="https://lh3.googleusercontent.com/d/1lkmc0BOwhIAaV9wniVs84jON98cVGCBS=w1200" alt="Luxe Beauty concept identity cards in blush and gold" loading="lazy" /></figure>
+                <figure><img src="https://lh3.googleusercontent.com/d/10rRjA9Z98WhaACYyDACtYEN45XwfM64B=w1200" alt="Luxe Beauty concept colour palette beside skincare products" loading="lazy" /></figure>
+                <figure><img src="https://lh3.googleusercontent.com/d/1YGjF3gdm0OkxwbPZzmsUKniXPm6E-Pcj=w1200" alt="Luxe Beauty concept products in use" loading="lazy" /></figure>
+              </div>
+            </article>
+
+            <article class="concept-card from-right">
+              <div class="concept-cover">
+                <img src="https://lh3.googleusercontent.com/d/1SDzJJtvY5GeDS3bpvk0t6yLaQ7J-fnl5=w1200" alt="Noir Café concept — copper coffee cup with latte art at dusk" loading="lazy" />
+                <div class="gallery-door left" aria-hidden="true"><span class="gd-mark">N</span></div>
+                <div class="gallery-door right" aria-hidden="true"><span>oir</span></div>
+              </div>
+              <div class="concept-head">
+                <h3>Noir Café</h3>
+                <span class="concept-chip">Concept work</span>
+              </div>
+              <div class="tone-strip" aria-hidden="true">
+                <i style="--c:#1c1714"></i><i style="--c:#8c5a33"></i><i style="--c:#c98a4b"></i><i style="--c:#e8dcc8"></i><i style="--c:#2e3d4d"></i>
+              </div>
+              <div class="concept-gallery">
+                <figure><img src="https://lh3.googleusercontent.com/d/1S4InSiPBgeAojbdRY_0tIHkLIz5Kvu0A=w1200" alt="Noir Café concept colour palette with coffee beans" loading="lazy" /></figure>
+                <figure><img src="https://lh3.googleusercontent.com/d/1ax5K1htJk_gf6KxF4PblUXI_KK9wI93R=w1200" alt="Noir Café concept social feed on a phone" loading="lazy" /></figure>
+                <figure><img src="https://lh3.googleusercontent.com/d/17cIXPpeFa-E4x1dT8ODviCuBryw1vMeY=w1200" alt="Noir Café concept cold brew coffee" loading="lazy" /></figure>
+              </div>
+            </article>
+
+            <article class="concept-card from-left">
+              <div class="concept-cover">
+                <img src="https://lh3.googleusercontent.com/d/1RWCASEN8Y5sGcc1Lzt9-ur29lXCO17l4=w1200" alt="Solvenne Eyewear concept — gold-framed glasses on teal and cream silk fabric" loading="lazy" />
+                <div class="gallery-door left" aria-hidden="true"><span class="gd-mark">S</span></div>
+                <div class="gallery-door right" aria-hidden="true"><span>olvenne</span></div>
+              </div>
+              <div class="concept-head">
+                <h3>Solvenne Eyewear</h3>
+                <span class="concept-chip">Concept work</span>
+              </div>
+              <p class="concept-line">
+                Brand identity, website, social media and funnel direction
+                for a fictional eyewear label.
+              </p>
+              <div class="tone-strip" aria-hidden="true">
+                <i style="--c:#0a2e3e"></i><i style="--c:#14666b"></i><i style="--c:#c9a24b"></i><i style="--c:#f3ead8"></i><i style="--c:#12305e"></i>
+              </div>
+              <div class="concept-gallery">
+                <figure><img src="https://lh3.googleusercontent.com/d/1b3QiDN3AJ7LFP7rRJ3g6Pv6P_V847Z5f=w1200" alt="Solvenne Eyewear concept website on laptop and phone" loading="lazy" /></figure>
+                <figure><img src="https://lh3.googleusercontent.com/d/1kQo_QjcYbGLeDxNoh2IG_xNyj9hpRAg6=w1200" alt="Solvenne Eyewear concept social media photography" loading="lazy" /></figure>
+                <figure><img src="https://lh3.googleusercontent.com/d/1MHfiRgiYm-GKrRLeof5WayB6B1Rgnze1=w1200" alt="Solvenne Eyewear concept enquiry notification on a phone" loading="lazy" /></figure>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SCENE 3 · SERVICES DOORS ============ -->
+      <section class="services" id="services" aria-labelledby="services-title">
+        <div class="thread services-thread" aria-hidden="true"></div>
+        <div class="wrap">
+          <p class="section-eyebrow reveal">Services</p>
+          <h2 class="section-title reveal" id="services-title">Three doors. Six ways in.</h2>
+          <p class="section-intro reveal d1">
+            Brand, content and web — the three rooms every Leovate project
+            is built in.
+          </p>
+
+          <div class="door-grid">
+            <article class="door door-gold">
+              <div class="door-room">
+                <h3>Brand</h3>
+                <ul>
+                  <li><a href="https://www.leovatecreative.com/enquiry?service=brand-identity">Brand identity</a></li>
+                  <li><a href="https://www.leovatecreative.com/enquiry?service=graphic-design">Graphic design</a></li>
+                </ul>
+              </div>
+              <div class="door-panel left" aria-hidden="true"><span class="panel-mark">B</span></div>
+              <div class="door-panel right" aria-hidden="true"><span class="panel-mark">01</span></div>
+            </article>
+
+            <article class="door door-teal d1">
+              <div class="door-room">
+                <h3>Content</h3>
+                <ul>
+                  <li><a href="https://www.leovatecreative.com/enquiry?service=social-media-design">Social media design</a></li>
+                  <li><a href="https://www.leovatecreative.com/enquiry?service=digital-products">Digital products</a></li>
+                </ul>
+              </div>
+              <div class="door-panel left" aria-hidden="true"><span class="panel-mark">C</span></div>
+              <div class="door-panel right" aria-hidden="true"><span class="panel-mark">02</span></div>
+            </article>
+
+            <article class="door door-cream d2">
+              <div class="door-room">
+                <h3>Web</h3>
+                <ul>
+                  <li><a href="https://www.leovatecreative.com/enquiry?service=website-design">Website design</a></li>
+                  <li><a href="https://www.leovatecreative.com/enquiry?service=landing-pages-sales-funnels">Landing pages and sales funnels</a></li>
+                </ul>
+              </div>
+              <div class="door-panel left" aria-hidden="true"><span class="panel-mark">W</span></div>
+              <div class="door-panel right" aria-hidden="true"><span class="panel-mark">03</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SCENE 5 · BRAND HEALTH ============ -->
+      <section class="health" id="brand-health" aria-labelledby="health-title">
+        <div class="wrap">
+          <p class="section-eyebrow reveal">Brand Health</p>
+          <h2 class="section-title reveal" id="health-title">How healthy is your brand?</h2>
+          <p class="section-intro reveal d1">
+            Six quick questions across brand, content and web. Answer each
+            one and watch the gold thread travel the path to your score.
+          </p>
+
+          <div class="health-path" aria-hidden="true">
+            <div class="health-fill" id="healthFill"></div>
+            <div class="health-nodes" id="healthNodes">
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+
+          <form class="health-grid" id="healthForm">
+            <fieldset class="health-q" data-cat="Logo consistency" data-pillar="Brand" data-slug="brand-identity" data-cta="Start with brand identity &amp; branding">
+              <legend><span class="q-pillar">Brand · 1 of 6</span>Does your logo look the same everywhere it appears?</legend>
+              <div class="health-opts">
+                <label><input type="radio" name="q1" value="2" />Yes</label>
+                <label><input type="radio" name="q1" value="1" />Somewhat</label>
+                <label><input type="radio" name="q1" value="0" />No</label>
+              </div>
+            </fieldset>
+            <fieldset class="health-q" data-cat="Social media look" data-pillar="Content" data-slug="social-media-design" data-cta="Start with social media design">
+              <legend><span class="q-pillar">Content · 2 of 6</span>Do your social media posts look like they belong to the same brand?</legend>
+              <div class="health-opts">
+                <label><input type="radio" name="q2" value="2" />Yes</label>
+                <label><input type="radio" name="q2" value="1" />Somewhat</label>
+                <label><input type="radio" name="q2" value="0" />No</label>
+              </div>
+            </fieldset>
+            <fieldset class="health-q" data-cat="Website clarity" data-pillar="Web" data-slug="website-design" data-cta="Start with website design">
+              <legend><span class="q-pillar">Web · 3 of 6</span>Is it immediately clear what your business does when someone lands on your page?</legend>
+              <div class="health-opts">
+                <label><input type="radio" name="q3" value="2" />Yes</label>
+                <label><input type="radio" name="q3" value="1" />Somewhat</label>
+                <label><input type="radio" name="q3" value="0" />No</label>
+              </div>
+            </fieldset>
+            <fieldset class="health-q" data-cat="Enquiry path" data-pillar="Web" data-slug="landing-pages-sales-funnels" data-cta="Start with landing pages &amp; sales funnels">
+              <legend><span class="q-pillar">Web · 4 of 6</span>Is there one clear place for people to enquire or buy?</legend>
+              <div class="health-opts">
+                <label><input type="radio" name="q4" value="2" />Yes</label>
+                <label><input type="radio" name="q4" value="1" />Somewhat</label>
+                <label><input type="radio" name="q4" value="0" />No</label>
+              </div>
+            </fieldset>
+            <fieldset class="health-q" data-cat="Print and materials" data-pillar="Brand" data-slug="graphic-design" data-cta="Start with graphic design">
+              <legend><span class="q-pillar">Brand · 5 of 6</span>Do your colours and fonts stay consistent across your materials?</legend>
+              <div class="health-opts">
+                <label><input type="radio" name="q5" value="2" />Yes</label>
+                <label><input type="radio" name="q5" value="1" />Somewhat</label>
+                <label><input type="radio" name="q5" value="0" />No</label>
+              </div>
+            </fieldset>
+            <fieldset class="health-q" data-cat="Being found" data-pillar="Web" data-slug="website-design" data-cta="Start with website design">
+              <legend><span class="q-pillar">Web · 6 of 6</span>Could a stranger find and contact you within a minute?</legend>
+              <div class="health-opts">
+                <label><input type="radio" name="q6" value="2" />Yes</label>
+                <label><input type="radio" name="q6" value="1" />Somewhat</label>
+                <label><input type="radio" name="q6" value="0" />No</label>
+              </div>
+            </fieldset>
+          </form>
+
+          <div class="health-result" aria-live="polite">
+            <div class="health-score">
+              <span class="score-num" id="healthScore">–</span>
+              <span class="score-of">out of 100</span>
+            </div>
+            <p class="health-verdict" id="healthVerdict">Answer all six questions and your score will appear here, with your weakest link and the pillar we would start with.</p>
+            <p class="health-note">How scoring works: Yes scores 2, Somewhat scores 1 and No scores 0 across the six questions, scaled to a score out of 100. This quick self-assessment helps you identify areas of your brand that may need attention. Based only on your answers — not a full audit. Nothing is stored or sent, and there is no email gate.</p>
+            <div class="health-actions">
+              <a class="btn btn-navy" id="healthCta" href="https://www.leovatecreative.com/enquiry">Start a Project</a>
+              <button class="btn-restart" type="button" id="healthRestart">Start again</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SCENE 6 · PROCESS ============ -->
+      <section class="process" id="process" aria-labelledby="process-title">
+        <div class="wrap">
+          <p class="section-eyebrow reveal">How we work</p>
+          <h2 class="section-title reveal" id="process-title">Discover. Design. Deliver.</h2>
+          <p class="section-intro reveal d1">
+            The gold thread passes through three scenes on every project.
+          </p>
+
+          <div class="steps">
+            <article class="step">
+              <span class="step-node" aria-hidden="true">1</span>
+              <h3>Discover</h3>
+              <p>
+                We listen first — your business, your audience and what you
+                need the work to do — before anything is designed.
+              </p>
+            </article>
+            <article class="step">
+              <span class="step-node" aria-hidden="true">2</span>
+              <h3>Design</h3>
+              <p>
+                We shape the identity, content or website around that brief,
+                so every piece looks like it belongs to one brand.
+              </p>
+            </article>
+            <article class="step">
+              <span class="step-node" aria-hidden="true">3</span>
+              <h3>Deliver</h3>
+              <p>
+                You receive the finished work ready to use, with the scope
+                agreed before we begin.
+              </p>
+            </article>
+          </div>
+
+          <p class="process-cost reveal">
+            <strong>Cost and timing:</strong> there is no fixed price list.
+            After your brief, you receive an individual quote and agree the
+            scope before work begins.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ SCENE 7 · FOUNDER ============ -->
+      <section class="founder" id="founder" aria-labelledby="founder-title">
+        <div class="wrap founder-grid">
+          <div class="founder-panel">
+            <div class="founder-layer teal"></div>
+            <div class="founder-layer gold"></div>
+            <div class="founder-card"><img class="founder-photo" src="https://d1yei2z3i6k35z.cloudfront.net/17769274/6b22ea5669ceb4.37088355_browser-download-20261216T194220.149442451Z-0-1786349913833.jpeg" alt="Kingsley Leo, Founder of Leovate Creative Agency" loading="lazy" /></div></div><div class="founder-copy">
+            <p class="section-eyebrow reveal">Meet the Founder</p>
+            <h2 class="reveal" id="founder-title">Kingsley Leo</h2>
+            <p class="founder-role reveal d1">Founder &amp; CRM / Digital Operations Lead</p>
+            <p class="founder-bio reveal d1">
+              I&rsquo;m Kingsley Leo, founder and creative mind behind
+              Leovate. I believe every brand has an inner glow worth bringing
+              to light. Through brand identity, social media, websites and
+              funnels, I help businesses show up with clarity, confidence
+              and creativity.
+            </p>
+            <a class="founder-link reveal d2" href="https://www.leovatecreative.com/about-us">Read Kingsley&rsquo;s story <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SCENE 8 · FAQ ============ -->
+      <section class="faq" id="faq" aria-labelledby="faq-title">
+        <div class="wrap">
+          <p class="section-eyebrow reveal">Questions</p>
+          <h2 class="section-title reveal" id="faq-title">Before you enquire.</h2>
+          <p class="section-intro reveal d1">
+            Straight answers on cost, timing and what is real work.
+          </p>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>How much does it cost, and how long does it take?<span class="faq-door-mark" aria-hidden="true">+</span></summary>
+              <div class="faq-answer">
+                <p>
+                  There is no fixed price list. After your brief, you receive
+                  an individual quote and agree the scope before work begins.
+                </p>
+                <p>
+                  As a guide, a logo typically takes 5–7 days, social media
+                  design 2–4 days and a website 7–14 days, depending on the
+                  brief and the materials provided. These are typical
+                  turnarounds, not guarantees.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>What happens after I enquire?<span class="faq-door-mark" aria-hidden="true">+</span></summary>
+              <div class="faq-answer">
+                <p>
+                  Tell us what you need, and we reply by email or WhatsApp —
+                  whichever you choose. We agree the scope together before
+                  any work begins. No obligation.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Are these real clients?<span class="faq-door-mark" aria-hidden="true">+</span></summary>
+              <div class="faq-answer">
+                <p>
+                  Artzverse and Artz For Change are real client work, shown
+                  with permission, with their exact colour palettes.
+                </p>
+                <p>
+                  Luxe Beauty, Noir Café and Solvenne Eyewear are concept
+                  projects — fictional brands designed to show range. They
+                  are not real client work, and we would rather say so
+                  plainly.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>What do you need from me to begin?<span class="faq-door-mark" aria-hidden="true">+</span></summary>
+              <div class="faq-answer">
+                <p>
+                  A short brief: what your business does, who it serves and
+                  what you need designed. If you already have a logo, photos
+                  or wording, send those too — the clearer the materials,
+                  the smoother the work.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SCENE 9 · CONTACT CLOSE (PREVIEW PLACEHOLDER) ============ -->
+      <section class="close" id="start" aria-labelledby="start-title">
+        <div class="wrap">
+          <svg class="l-mark" viewBox="0 0 260 250" aria-hidden="true" role="presentation">
+            <path pathLength="100" d="M118 6 V138 C118 172 82 174 82 146 C82 120 118 120 118 150 C118 186 140 206 178 206 H238" />
+            <circle class="l-dot" cx="118" cy="6" r="7" />
+          </svg>
+          <p class="section-eyebrow reveal">Contact · Start a Project</p>
+          <h2 class="section-title reveal" id="start-title">Tell us what you need.</h2>
+          <p class="section-intro reveal d1">
+            Choose email or WhatsApp for our reply. No obligation.
+          </p>
+          <div class="close-actions reveal d2">
+            <a class="btn btn-gold" href="https://www.leovatecreative.com/enquiry">Start a Project</a>
+          </div>
+
+          <div class="contact-grid">
+            <article class="contact-card reveal">
+              <p class="contact-label">Email</p>
+              <p class="contact-value">Info@leovatecreative.com</p>
+              <p class="contact-sub">Tell us what you need, and we reply by email.</p>
+              <a class="btn btn-outline" href="mailto:Info@leovatecreative.com">Email us</a>
+            </article>
+            <article class="contact-card reveal d1">
+              <p class="contact-label">WhatsApp</p>
+              <p class="contact-value">+234 815 279 5247</p>
+              <p class="contact-sub">Prefer to chat? Message us on WhatsApp instead.</p>
+              <a class="btn btn-outline" href="https://wa.me/2348152795247">Message us on WhatsApp</a>
+            </article>
+            <article class="contact-card reveal d2">
+              <p class="contact-label">Studio</p>
+              <p class="contact-value">No. 3, Atai Street, Off Nung Oku Park, Uyo, Akwa Ibom State, Nigeria</p>
+              <p class="contact-sub">Working with small and growing businesses, wherever they are.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="lv-footer">
+          <div class="wrap">
+            <div class="footer-brand">LEOVATE<span>.</span> CREATIVE AGENCY</div>
+            <p>Igniting brands. Driving innovation.</p>
+            <p class="signoff">Your vision. Our creativity.</p>
+            <nav class="footer-links" aria-label="Footer">
+              <span style="flex-basis:100%"><a href="https://www.leovatecreative.com/leo-digital-store">Home decor prints</a></span>
+              <a href="https://www.leovatecreative.com/terms-and-conditions">Terms &amp; Conditions</a>
+              <a href="https://www.leovatecreative.com/privacy-policy">Privacy Policy</a>
+              <a href="https://www.leovatecreative.com/refund-cancellation-policy">Refund / Cancellation Policy</a>
+              <a href="https://www.instagram.com/leovatecreative/">Instagram</a>
+            </nav>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="sticky-cta" id="stickyCta">
+      <a href="https://www.leovatecreative.com/enquiry">Start a Project <span aria-hidden="true">&rarr;</span></a>
+    </div>
+<script>
+(function () {
+        var root = document.querySelector(".lv-port");
+        if (!root) return;
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) root.classList.add("js-motion");
+        var motion = root.classList.contains("js-motion");
+        var hero = root.querySelector(".hero");
+        var brands = root.querySelector(".brands");
+        var close = root.querySelector(".close");
+        var sticky = root.querySelector("#stickyCta");
+        var closeInView = false;
+        var ticking = false;
+
+        function clamp01(v) { return Math.min(1, Math.max(0, v)); }
+
+        function update() {
+          ticking = false;
+          var y = window.scrollY || 0;
+          var vh = window.innerHeight || 1;
+          var heroH = hero.offsetHeight || vh;
+
+          if (motion) {
+            /* Scene 1: letters drift apart, words separate, thread draws. */
+            root.style.setProperty("--p", clamp01(y / (heroH * 0.9)).toFixed(4));
+            /* Scene 2: diagonal wipe shears away as the scene arrives. */
+            var top = brands.getBoundingClientRect().top;
+            root.style.setProperty("--wipe", clamp01((vh - top) / (vh * 0.72)).toFixed(4));
+          }
+
+          /* Sticky CTA: only after the hero, and never over the closing CTA. */
+          sticky.classList.toggle("show", y > heroH * 0.72 && !closeInView);
+        }
+
+        function onScroll() {
+          if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(update);
+          }
+        }
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+
+        if ("IntersectionObserver" in window) {
+          /* Hide the sticky bar while the closing scene is on screen. */
+          new IntersectionObserver(function (entries) {
+            closeInView = entries[0].isIntersecting;
+            onScroll();
+          }, { threshold: 0.12 }).observe(close);
+
+          if (motion) {
+            var io = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("in");
+                  io.unobserve(entry.target);
+                }
+              });
+            }, { threshold: 0.16, rootMargin: "0px 0px -6% 0px" });
+            root.querySelectorAll(
+              ".reveal, .brand-card, .concept-card, .door, .services-thread, " +
+              ".step, .founder-panel, .l-mark"
+            ).forEach(function (el) { io.observe(el); });
+          }
+        }
+
+        update();
+
+        /* Brand Health: exact live questions/logic in preview layout.
+           Yes 2 / Somewhat 1 / No 0, round(sum/12*100), earliest weakest on ties. */
+        var healthForm = root.querySelector("#healthForm");
+        if (healthForm) {
+          var fill = root.querySelector("#healthFill");
+          var nodes = root.querySelectorAll("#healthNodes i");
+          var scoreEl = root.querySelector("#healthScore");
+          var verdictEl = root.querySelector("#healthVerdict");
+          var ctaEl = root.querySelector("#healthCta");
+          var defaultVerdict = verdictEl.textContent;
+
+          function healthUpdate() {
+            var questions = healthForm.querySelectorAll(".health-q");
+            var answered = 0;
+            var total = 0;
+            var values = [];
+            questions.forEach(function (q, idx) {
+              var picked = q.querySelector("input:checked");
+              values.push(picked ? Number(picked.value) : null);
+              if (picked) {
+                answered += 1;
+                total += Number(picked.value);
+                nodes[idx].classList.add("done");
+              } else {
+                nodes[idx].classList.remove("done");
+              }
+            });
+            fill.style.width = (answered / 6 * 100) + "%";
+            if (answered < 6) {
+              scoreEl.textContent = "–";
+              verdictEl.textContent = answered === 0
+                ? defaultVerdict
+                : answered + " of 6 answered — keep going, the thread is travelling.";
+              ctaEl.textContent = "Start a Project";
+              ctaEl.href = "https://www.leovatecreative.com/enquiry";
+              return;
+            }
+            var score = Math.round(total / 12 * 100);
+            var band = score >= 85 ? "Strong and consistent"
+              : score >= 60 ? "Mostly consistent — a few gaps"
+              : score >= 35 ? "Inconsistent — worth fixing"
+              : "Hard to recognise — start with the basics";
+            var weakestIndex = values.indexOf(Math.min.apply(null, values));
+            var weakest = questions[weakestIndex];
+            scoreEl.textContent = score;
+            if (total === 12) {
+              verdictEl.innerHTML = "<strong>" + band + ".</strong> Weakest link: none stood out — you answered Yes to all six. Recommended: <strong>Brand</strong>.";
+            } else {
+              verdictEl.innerHTML = "<strong>" + band + ".</strong> Weakest link: <strong>" +
+                weakest.getAttribute("data-cat") + "</strong> — that is where we would start. Recommended: <strong>" +
+                weakest.getAttribute("data-pillar") + "</strong>.";
+            }
+            ctaEl.textContent = weakest.getAttribute("data-cta");
+            ctaEl.href = "https://www.leovatecreative.com/enquiry?service=" + weakest.getAttribute("data-slug");
+          }
+
+          healthForm.addEventListener("change", healthUpdate);
+          root.querySelector("#healthRestart").addEventListener("click", function () {
+            healthForm.reset();
+            healthUpdate();
+          });
+          healthUpdate();
+        }
+      })();
+    
+</script>
+</div>
